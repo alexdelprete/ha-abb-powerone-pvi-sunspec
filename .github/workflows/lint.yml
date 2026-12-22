@@ -25,7 +25,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Validate JSON files
         run: find . -name "*.json" -not -path "./.vscode/*" | xargs uvx --from demjson3 jsonlint -S
@@ -43,16 +43,16 @@ jobs:
       # zizmor audits every workflow, synced or repo-owned (pinned actions,
       # credentials, permissions, injection).
       - name: Audit workflows
-        run: uvx zizmor@1.31.1 --offline --min-severity low .github/workflows
+        run: uvx zizmor@1.32.0 --offline --min-severity low .github/workflows
 
       - name: Lint Markdown files
         run: uvx --from pymarkdownlnt==0.9.39 pymarkdown --config .pymarkdownlint.json scan .
 
       - name: Run Ruff format check
-        run: uvx ruff@0.17.3 format . --check
+        run: uvx ruff@0.17.5 format . --check
 
       - name: Run Ruff check
-        run: uvx ruff@0.17.3 check .
+        run: uvx ruff@0.17.5 check .
 
       # ty needs dependencies installed to resolve imports (homeassistant, mqtt, etc.)
       - name: Install dependencies for ty

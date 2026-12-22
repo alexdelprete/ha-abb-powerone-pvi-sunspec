@@ -12,7 +12,7 @@ repos:
       # Ruff linting (check-only)
       - id: ruff
         name: ruff
-        entry: uvx ruff@0.17.3 check --no-fix
+        entry: uvx ruff@0.17.5 check --no-fix
         language: system
         types: [python]
         verbose: true
@@ -20,7 +20,7 @@ repos:
       # Ruff formatting (check-only)
       - id: ruff-format
         name: ruff-format
-        entry: uvx ruff@0.17.3 format --check
+        entry: uvx ruff@0.17.5 format --check
         language: system
         types: [python]
         verbose: true
@@ -49,7 +49,7 @@ repos:
       # actions, credentials, permissions, injection).
       - id: zizmor
         name: zizmor
-        entry: uvx zizmor@1.31.1 --offline --min-severity low
+        entry: uvx zizmor@1.32.0 --offline --min-severity low
         language: system
         files: ^\.github/workflows/[^/]+\.ya?ml$
         verbose: true

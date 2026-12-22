@@ -38,7 +38,7 @@ dev = [
     "pytest-cov",
     "pytest-homeassistant[bluetooth]==2026.12.3",
     "pytest-timeout",
-    "modbus-connection[tmodbus]==4.12.7",
+    "modbus-connection[tmodbus]==4.12.8",
     "pymodbus==3.13.1",
     "colorlog>=6.10.0",
 ]
@@ -61,7 +61,7 @@ pytest = [
 ]
 dev = [
     "homeassistant>=2026.9.0",
-    "modbus-connection[tmodbus]==4.12.7",
+    "modbus-connection[tmodbus]==4.12.8",
     "pymodbus==3.13.1",
     "colorlog>=6.10.0",
     { include-group = "lint" },

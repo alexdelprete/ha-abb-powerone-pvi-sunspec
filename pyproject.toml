@@ -31,12 +31,12 @@ dev = [
     "mdformat-gfm",
     "pre-commit",
     "pymarkdownlnt==0.9.39",
-    "ruff==0.17.3",
+    "ruff==0.17.5",
     "ty==0.0.82",
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov",
-    "pytest-homeassistant[bluetooth]==2026.11.3",
+    "pytest-homeassistant[bluetooth]==2026.12.3",
     "pytest-timeout",
     "modbus-connection[tmodbus]==4.12.7",
     "pymodbus==3.13.1",
@@ -49,14 +49,14 @@ lint = [
     "mdformat-gfm",
     "pre-commit",
     "pymarkdownlnt==0.9.39",
-    "ruff==0.17.3",
+    "ruff==0.17.5",
     "ty==0.0.82",
 ]
 pytest = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov",
-    "pytest-homeassistant[bluetooth]==2026.11.3",
+    "pytest-homeassistant[bluetooth]==2026.12.3",
     "pytest-timeout",
 ]
 dev = [

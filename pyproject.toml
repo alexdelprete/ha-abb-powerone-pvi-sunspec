@@ -12,13 +12,18 @@ authors = [{ name = "alexdelprete" }]
 "Bug Tracker" = "https://github.com/alexdelprete/ha-abb-powerone-pvi-sunspec/issues"
 
 # <!-- BEGIN SHARED:repo-sync -->
-# Synced by repo-sync on 2026-11-24
+# Synced by repo-sync on 2026-12-22
 
 # Development dependencies, shared across the fleet. The pins come from the
 # template repo (requirements-fleet-pins.txt and [tool.repo-sync.tool-versions]);
 # integration-specific packages come from `dev_extra_requirements` in
 # .repo-sync.yaml. `uv pip install -e '.[dev]'` (CI, devcontainer) and
 # `uv sync` (dependency groups) install the same set.
+# The `bluetooth` extra of pytest-homeassistant pins habluetooth and the other
+# Bluetooth libraries to the versions that Home Assistant release ships. Without it
+# habluetooth comes in unpinned through home-assistant-bluetooth (`>=4.0`), and
+# its 10.0 release (2026-12-20) removed `habluetooth.util.recover_adapter`, which
+# the plugin's autouse `mock_bluetooth_adapters` fixture patches.
 [project.optional-dependencies]
 dev = [
     "homeassistant>=2026.9.0",
@@ -31,7 +36,7 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov",
-    "pytest-homeassistant==2026.11.3",
+    "pytest-homeassistant[bluetooth]==2026.11.3",
     "pytest-timeout",
     "modbus-connection[tmodbus]==4.12.7",
     "pymodbus==3.13.1",
@@ -51,7 +56,7 @@ pytest = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov",
-    "pytest-homeassistant==2026.11.3",
+    "pytest-homeassistant[bluetooth]==2026.11.3",
     "pytest-timeout",
 ]
 dev = [

@@ -12,7 +12,7 @@ authors = [{ name = "alexdelprete" }]
 "Bug Tracker" = "https://github.com/alexdelprete/ha-abb-powerone-pvi-sunspec/issues"
 
 # <!-- BEGIN SHARED:repo-sync -->
-# Synced by repo-sync on 2026-12-22
+# Synced by repo-sync on 2026-12-29
 
 # Development dependencies, shared across the fleet. The pins come from the
 # template repo (requirements-fleet-pins.txt and [tool.repo-sync.tool-versions]);
@@ -36,7 +36,7 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov",
-    "pytest-homeassistant[bluetooth]==2026.12.3",
+    "pytest-homeassistant[bluetooth]==2026.12.4",
     "pytest-timeout",
     "modbus-connection[tmodbus]==4.12.8",
     "pymodbus==3.13.1",
@@ -56,7 +56,7 @@ pytest = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov",
-    "pytest-homeassistant[bluetooth]==2026.12.3",
+    "pytest-homeassistant[bluetooth]==2026.12.4",
     "pytest-timeout",
 ]
 dev = [

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instead of voluptuous. No user-visible change; Home Assistant 2026.9.0 remains the minimum.
 - **Development tooling** - tests run on `pytest-homeassistant` 2026.11.0, the test package
   published by Home Assistant core.
+- **Marketplace connectivity filter** - the manifest declares `modbus`.
 
 ### Fixed
 

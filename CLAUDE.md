@@ -90,7 +90,7 @@ SunSpec models M1, M101/M103 and M160.
 - Do not use f-strings in logging
 
 <!-- BEGIN SHARED:repo-sync -->
-<!-- Synced by repo-sync on 2026-12-29 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 <!--
 ==============================================================================
@@ -251,7 +251,11 @@ Always include context parameter (function name). Format: `(function_name) [key=
 
 **Never log manually what HA logs automatically:**
 
-- **DataUpdateCoordinator**: Just raise `UpdateFailed` — HA handles logging automatically
+- **DataUpdateCoordinator**: raise, never log. `UpdateFailedUnreachable` (HA 2026.12, a subclass of
+  `UpdateFailed`) when the device or service cannot be reached: HA logs the first failure once at
+  `info`, as the `log-when-unavailable` quality scale rule asks. Plain `UpdateFailed` logs it at
+  `error`: keep it for failures that are not an outage (bad data, refused request, unexpected
+  exception). On a floor below 2026.12 only `UpdateFailed` exists
 - **ConfigEntryNotReady**: HA logs automatically — don't log manually
 - This prevents log spam during extended outages
 
@@ -307,6 +311,10 @@ flow reloads the entry, or a listener does, never both.
   the abort passes `translation_domain=HOMEASSISTANT_DOMAIN`; drop the key from
   `translations/en.json` in that case and keep it otherwise
 - Implement config entry migration (`async_migrate_entry()`) when changing config schema versions
+- Since HA 2027.1 options and reconfigure flows abort with `entry_not_migrated` (or `entry_disabled`)
+  on an entry that was not set up and whose version differs from the flow's `VERSION` /
+  `MINOR_VERSION`. Tests that start such a flow without setting the entry up must create
+  `MockConfigEntry(version=..., minor_version=...)` with the flow's values (the defaults are 1 and 1)
 
 ## Entity and Device Patterns
 
@@ -334,6 +342,25 @@ flow reloads the entry, or a listener does, never both.
   helper `homeassistant.helpers.service.async_register_platform_entity_service(hass, ...)` still
   takes `hass` as of 2026.11 and is for services registered outside a platform
 
+### Platform Constants
+
+- The `ATTR_*` and `SERVICE_*` constants of the entity platforms are deprecated since HA 2027.1
+  (removed in 2028.2), in tests too. Use the platform's enums: `NumberService.SET_VALUE`,
+  `NumberServiceArgument.VALUE`, `NumberEntityCapabilityAttribute.STEP`. For a key of your own data
+  use a local constant, not the enum
+- `CONN_CLASS_*` and `CONNECTION_CLASS` on a config flow do nothing since 2021.6 and the constants are
+  removed in HA 2027.5: a config flow that still reads one then fails to import. Use `iot_class` in
+  the manifest
+
+### Manifest: Categories and Connectivity
+
+- `categories` (one to three ids) and `connectivity` (every way the integration reaches its devices:
+  `network`, `modbus`, `mqtt`, `bluetooth`, `infrared`, `cloud`, ...) feed the Marketplace filters. The
+  known values are the keys of `integration_category` and `integration_connectivity` in core's
+  `homeassistant/components/homeassistant/strings.json`; the HACS job fails on an unknown one.
+  List the protocol, not the network under it (Modbus TCP is `modbus`). Keys stay alphabetical after
+  `domain` and `name`
+
 ### Follow-ups Tied to the HA Floor
 
 - When the floor reaches HA 2026.12: `UNDEFINED` and `UndefinedType` are deprecated there in favour
@@ -348,6 +375,9 @@ flow reloads the entry, or a listener does, never both.
   block, so no paired `async_delete_issue`, and an issue that stays keeps the user's ignore flag
 - A fixable issue needs `async_create_fix_flow()` in `repairs.py`; its flow returns
   `RepairsFlowResult`
+- Diagnostics include the `translation_placeholders` and `data` of persistent issues, and
+  `TO_REDACT` does not apply to them. List the sensitive keys (host, topic, serial number) in
+  `ISSUE_KEYS_TO_REDACT` in `diagnostics.py` (read by HA 2027.1, ignored by older releases)
 
 ## Python Version & HA Baseline
 
@@ -358,10 +388,10 @@ These repos are standardized on the **Python 3.14+** toolchain:
 - `[tool.ruff]`: `target-version = "py314"`
 - Minimum supported Home Assistant core: **2026.9.0** (per repo, in
   `.repo-sync.yaml`; `hacs.json` is rendered from the same value, so Marketplace users
-  on older HA don't see updates). The scaffold starts at 2026.11.0, the release that
-  brought `async_unload_platforms_or_raise`, `DeviceInfo` as a dataclass, issues bound
-  to a config entry and the `async_entity_id_changed` hook; raise a consumer's floor
-  when adopting those. Tests always run on the fleet-pinned `pytest-homeassistant`
+  on older HA don't see updates). The scaffold starts at 2026.12.0, the release that
+  brought `UpdateFailedUnreachable`; 2026.11.0 brought `async_unload_platforms_or_raise`,
+  `DeviceInfo` as a dataclass, issues bound to a config entry and the
+  `async_entity_id_changed` hook. Raise a consumer's floor when adopting those. Tests always run on the fleet-pinned `pytest-homeassistant`
   release, not on the floor.
 - `.python-version`: the exact Python Home Assistant core pins for that
   `pytest-homeassistant` release. The template follows both automatically (daily

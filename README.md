@@ -18,7 +18,7 @@ API, including the batteries and meter a VSN700 manages. ha-fimer will be able t
 ---
 
 <!-- BEGIN SHARED:repo-sync:badges -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 [![GitHub Release](https://img.shields.io/github/v/release/alexdelprete/ha-abb-powerone-pvi-sunspec?style=for-the-badge)](https://github.com/alexdelprete/ha-abb-powerone-pvi-sunspec/releases)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-donate-yellow?style=for-the-badge&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/alexdelprete)
@@ -56,7 +56,9 @@ Register address map has been implemented following the vendor's specification d
 - Supports SunSpec models M1, M103, M160
 
 <!-- BEGIN SHARED:repo-sync:installation -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Installation
 
@@ -79,6 +81,8 @@ integration is not listed in the catalog, add the repository by link:
 1. Extract the `custom_components/abb_powerone_pvi_sunspec` folder
 1. Copy it to your Home Assistant `config/custom_components/` directory
 1. Restart Home Assistant
+
+<!-- ha-marketplace:exclude-end -->
 
 <!-- END SHARED:repo-sync:installation -->
 
@@ -139,7 +143,7 @@ need to restart HA (this works since v2.5.0).
 <img style="border: 5px solid #767676;border-radius: 10px;max-width: 350px;width: 40%;box-sizing: border-box;" src="https://github.com/alexdelprete/ha-abb-powerone-pvi-sunspec/blob/master/gfxfiles/demo.png?raw=true" alt="Config">
 
 <!-- BEGIN SHARED:repo-sync:contributing -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 ## Contributing
 
@@ -161,7 +165,7 @@ Home Assistant instance) and the Windows caveats.
 <!-- END SHARED:repo-sync:contributing -->
 
 <!-- BEGIN SHARED:repo-sync:license -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 ## License
 

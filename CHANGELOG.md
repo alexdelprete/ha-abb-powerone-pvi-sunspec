@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Development tooling** - tests run on `pytest-homeassistant` 2026.11.0, the test package
   published by Home Assistant core.
 
+### Fixed
+
+- **Setup on Home Assistant 2027.5 and later** - removed the connection class constant that
+  Home Assistant deletes in 2027.5; with it the integration would no longer have loaded.
+
 ## [4.2.0] - 2026-10-03
 
 ### ⚠️ Requirements

@@ -86,21 +86,21 @@ integration is not listed in the catalog, add the repository by link:
 
 <!-- END SHARED:repo-sync:installation -->
 
-## Installation through HACS (legacy notes)
+## Installation through HACS (Home Assistant before 2026.11)
 
-This integration is available in [HACS][hacs] official repository. Click this button to open HA directly on the
-integration page so you can easily install it:
+From Home Assistant 2026.11 on, use the Marketplace as described above. This integration is no longer in the default
+list of HACS and the Marketplace, so on older versions add it to [HACS][hacs] as a custom repository:
 
 [![Quick installation link](https://my.home-assistant.io/badges/hacs_repository.svg)][my-hacs]
 
-1. Either click the button above, or navigate to HACS in Home Assistant and:
-   - 'Explore & Download Repositories'
-   - Search for 'ABB Power-One PVI SunSpec'
-   - Download
+1. Either click the button above, or open HACS in Home Assistant and:
+   - Open the three-dot menu and select 'Custom repositories'
+   - Enter `https://github.com/alexdelprete/ha-abb-powerone-pvi-sunspec`, select the type 'Integration' and add it
+   - Open the repository and download it
 2. Restart Home Assistant
 3. Go to Settings > Devices and Services > Add Integration
-4. Search for and select 'ABB Power-One PVI SunSpec' (if the integration is not found, do a hard-refresh (ctrl+F5) in
-   the browser)
+4. Search for and select 'ABB/Power-One/FIMER PVI SunSpec' (if the integration is not found, do a hard-refresh
+   (ctrl+F5) in the browser)
 5. Proceed with the configuration
 
 ## Manual Installation

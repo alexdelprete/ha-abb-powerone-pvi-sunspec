@@ -4,6 +4,7 @@
   "categories": ["energy.solar_batteries"],
   "codeowners": ["@alexdelprete"],
   "config_flow": true,
+  "connectivity": ["modbus"],
   "dependencies": ["modbus"],
   "documentation": "https://github.com/alexdelprete/ha-abb-powerone-pvi-sunspec",
   "integration_type": "hub",
